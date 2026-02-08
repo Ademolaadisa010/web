@@ -92,6 +92,7 @@
 </body>
 <script>
     let count = 0;
+    let totalPrice = 0;
     const container = document.getElementById("container");
     const addto = document.getElementById("addto");
     async function Api(){
@@ -115,6 +116,7 @@
             button.innerHTML = "Add To Cart";
             button.onclick = function(){
                 count++;
+                totalPrice += data[i].price;
                 addto.textContent = `Cart(${count})`;
                 button.innerHTML = "Added";
             }
@@ -125,7 +127,7 @@
     }
     Api();
     addto.onclick = function(){
-        alert(`You have added ${count} items to your cart`);
+        alert(`You have added ${count} items to your cart worth ${totalPrice}`);
     }
 </script>
 </html>
